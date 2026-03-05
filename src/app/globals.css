@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
+/* If you have other custom CSS, it goes down here */
+
+/* App is designed primarily for light mode right now */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0f172a; /* slate-900 */
 }
 
 @theme inline {
@@ -12,15 +15,28 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Force high contrast text on input fields */
+input, textarea, select {
+  color: #0f172a;
+}
+
+/* Infinite Marquee Animations */
+@keyframes scroll-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee-left {
+  animation: scroll-left 40s linear infinite;
+}
+
+/* Pause animation on hover for better UX */
+.group:hover .animate-marquee-left {
+  animation-play-state: paused;
 }
